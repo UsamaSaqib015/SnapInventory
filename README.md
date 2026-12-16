@@ -19,10 +19,15 @@ Everything runs in your browser with GitHub Codespaces and deploys to Streamlit 
 ### Confidence threshold experiment
 
 1. **Using the `Office equipment` sample photo, choose two confidence settings that produce different inventory results. What settings did you choose, and how did the detected objects and their counts change?**
-   *Write your 1–2 line answer here.*
+
+I started at a 0.35 confidence threshold which picked up 10 objects spread across 5 categories, whereas raising it to 0.45 dropped the result down to just 1 object. But, using 0.20 confidence made it identify even more objects.
 
 2. **Which function you implemented controls this behaviour, and how does it decide which detections to keep?**
-   *Write your 1–2 line answer here.*
+
+The filtering is handled by the function: filter_predictions(), which compares each detection's confidence score against your threshold and retains only detections that meet or exceed it.
 
 3. **In a real warehouse, store, or lab inventory system, what practical problem could happen if this threshold were set too low or too high?**
-   *Write your 1–2 line answer here.*
+
+Setting the threshold too low might count false detections through and increase inventory counts with items that aren't there, while setting it too high filters out real items and leaves you number of uncounted objects.
+
+
